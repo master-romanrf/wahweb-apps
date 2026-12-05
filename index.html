@@ -1,1 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WahWeb — приложения</title>
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#16202b;--mute:#5c6978;--line:#d3dae1;--sign:#1f5fbf;--sign-ink:#fff;--warn:#f2b705}
+@media (prefers-color-scheme:dark){:root{--bg:#10161d;--card:#1a232d;--ink:#eaf0f6;--mute:#93a1b0;--line:#2c3947;--sign:#5b9bff;--sign-ink:#0b1420;--warn:#f2b705}}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+header{padding:28px 0 20px}
+.logo{display:inline-block;background:#16202b;border-radius:.3em;padding:.08em .38em .14em;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.logo .wah{color:#f2b705}.logo .web{color:#5b9bff}
+h1{margin:0 0 10px;font-size:clamp(28px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+header p{margin:0;color:var(--mute);max-width:46ch}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media (min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{display:flex;flex-direction:column;gap:6px;padding:10px 10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;text-align:left;font:inherit;cursor:pointer}
+.card.live{border-color:var(--sign);box-shadow:inset 0 4px 0 var(--sign)}
+.card.live:hover{transform:translateY(-2px);transition:transform .15s}
+.card:focus-visible,.btn:focus-visible,.back:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+.card.closed{background:transparent;border-style:dashed;cursor:default;color:var(--mute)}
+.art{border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#bfe3ff}
+.art svg,.art img{width:100%;height:100%;display:block}
+.art img{object-fit:cover}
+.art.photo{aspect-ratio:1/1;background:var(--line)}
+.card.closed .art{background:var(--line);opacity:.7}
+.hero{flex:0 0 200px;max-width:100%}
+.card h2{margin:6px 4px 0;font-size:17px;line-height:1.25}
+.card .s{font-size:14px;color:var(--mute);flex:1;margin:0 4px}
+.card .price,.card .soon{margin:0 4px}
+.price{font-weight:700}
+.soon{align-self:flex-start;padding:2px 10px;border-radius:99px;background:var(--warn);color:#2a2000;font-size:13px;font-weight:700}
+#page{display:none}
+.back{display:inline-block;margin:8px 0 16px;color:var(--sign);font-weight:600;text-decoration:none}
+.top{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:inset 0 4px 0 var(--sign)}
+.top h2{margin:0;font-size:clamp(26px,5vw,36px);line-height:1.15}
+.top p{margin:4px 0 0;color:var(--mute)}
+.buy{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.buy .amount{font-size:26px;font-weight:800}
+.btn{display:inline-block;padding:14px 28px;border-radius:12px;background:var(--sign);color:var(--sign-ink);font-size:17px;font-weight:700;text-decoration:none}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.note{font-size:13px;color:var(--mute);max-width:30ch}
+.shots{display:flex;gap:12px;overflow-x:auto;padding:20px 0 8px}
+.shot{flex:0 0 auto;width:160px;aspect-ratio:9/19;border-radius:18px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;padding:8px;background:var(--card)}
+.shots img{flex:0 0 auto;width:160px;border-radius:18px;border:1px solid var(--line)}
+section.b{margin-top:24px;max-width:62ch}
+section.b h3{margin:0 0 8px;font-size:20px}
+ol{padding-left:22px;margin:0}
+li{margin-bottom:6px}
+footer{margin-top:40px;color:var(--mute);font-size:13px}
+footer .logo{font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1><span class="logo" aria-label="WahWeb"><span class="wah">Wah</span><span class="web">Web</span></span></h1>
+  <p>Приложения от WahWeb. Устанавливаются прямо из браузера, без магазинов. Выберите приложение, посмотрите скриншоты и купите в один клик.</p>
+</header>
 
+<main id="home"><div class="grid" id="grid"></div></main>
+
+<main id="page" aria-live="polite"></main>
+
+<footer><span class="logo"><span class="wah">Wah</span><span class="web">Web</span></span><br>Оферта и политика конфиденциальности будут добавлены перед подключением оплаты.</footer>
+</div>
+
+<script>
+// ===== НАСТРОЙКИ: меняются только здесь =====
+var ART_INSPECTOR = '<svg viewBox="0 0 200 150" role="img" aria-label="Весёлый инспектор с жезлом на дороге">'
++'<rect width="200" height="150" fill="#bfe3ff"/><circle cx="168" cy="26" r="13" fill="#ffd24a"/>'
++'<path d="M0 86h200v64H0z" fill="#3d4654"/><path d="M0 86h200v4H0z" fill="#8fbf6a"/>'
++'<g fill="#fff"><rect x="93" y="96" width="14" height="4" rx="1"/><rect x="89" y="109" width="22" height="5" rx="1"/><rect x="83" y="127" width="34" height="7" rx="1"/></g>'
++'<rect x="36" y="72" width="4" height="48" fill="#8a949e"/><polygon points="52.8,64.1 44.1,72.8 31.9,72.8 23.2,64.1 23.2,51.9 31.9,43.2 44.1,43.2 52.8,51.9" fill="#d62d2d" stroke="#fff" stroke-width="2"/>'
++'<text x="38" y="61" font-size="8.5" font-weight="800" font-family="system-ui,sans-serif" fill="#fff" text-anchor="middle">СТОП</text>'
++'<rect x="86" y="108" width="11" height="26" rx="3" fill="#26324a"/><rect x="103" y="108" width="11" height="26" rx="3" fill="#26324a"/>'
++'<rect x="83" y="131" width="16" height="7" rx="3" fill="#111"/><rect x="101" y="131" width="16" height="7" rx="3" fill="#111"/>'
++'<line x1="78" y1="76" x2="72" y2="104" stroke="#5b7ea8" stroke-width="10" stroke-linecap="round"/><circle cx="72" cy="106" r="5" fill="#f4c7a1"/>'
++'<rect x="76" y="62" width="48" height="52" rx="10" fill="#5b7ea8"/><rect x="76" y="92" width="48" height="6" fill="#e9eef3"/><rect x="95" y="90" width="10" height="10" rx="2" fill="#ffd24a"/>'
++'<line x1="122" y1="74" x2="148" y2="48" stroke="#5b7ea8" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="46" r="5.5" fill="#f4c7a1"/>'
++'<line x1="152" y1="44" x2="170" y2="14" stroke="#111" stroke-width="6" stroke-linecap="round"/><line x1="152" y1="44" x2="170" y2="14" stroke="#fff" stroke-width="6" stroke-dasharray="5 5"/>'
++'<circle cx="100" cy="48" r="17" fill="#f4c7a1"/><circle cx="94" cy="52" r="2" fill="#222"/><circle cx="106" cy="52" r="2" fill="#222"/>'
++'<path d="M93 58q7 7 14 0" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>'
++'<path d="M79 42q21-30 42 0z" fill="#3a5a8c"/><rect x="79" y="39" width="42" height="7" fill="#e9eef3"/><ellipse cx="100" cy="46" rx="23" ry="5" fill="#1d2b44"/><circle cx="100" cy="31" r="4" fill="#ffd24a"/></svg>';
+var ART_SOON = '<svg viewBox="0 0 200 150" aria-hidden="true"><rect x="64" y="34" width="72" height="72" rx="14" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 6"/><text x="100" y="88" font-size="48" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor" text-anchor="middle">?</text></svg>';
+var ART_MATH = '<svg viewBox="0 0 200 150" role="img" aria-label="Интеграл и формулы на тёмном фоне">'
++'<rect width="200" height="150" fill="#1e1b4b"/><rect y="90" width="200" height="60" fill="#172554"/>'
++'<g fill="#a3b1c6" font-family="Georgia,serif" font-size="16" opacity=".7"><text x="14" y="32">&#931;</text><text x="150" y="28">lim</text><text x="22" y="132">dx</text><text x="148" y="130">&#960;</text><text x="168" y="78">&#8734;</text></g>'
++'<text x="100" y="118" font-size="112" text-anchor="middle" fill="#fbbf24" font-family="Georgia,serif">&#8747;</text></svg>';
+var PRICE = "499 ₽";   // единая цена всех приложений
+var APPS = [
+  {
+    id: "inspector-stop",
+    img: "inspector.jpg",   // картинка карточки (квадрат); если файла нет, показывается рисунок art
+    art: ART_INSPECTOR,
+    title: "Инспектор, стоп!",
+    short: "Что делать, если вас остановил инспектор ДПС",
+    price: PRICE,         // все приложения по одной цене (см. PRICE)
+    payUrl: "https://link.payform.ru/?paymentLinkId=cf2de5c5-d0ef-43fe-9858-1195331da4f0",   // ссылка на оплату Продамус
+    shots: [],            // например ["screen1.png","screen2.png"]
+    about: "Справочник водителя: пошаговые подсказки на случай остановки инспектором ДПС. Открываете приложение и сразу видите, что говорить и что делать, без поиска в интернете.",
+    steps: ["Выберите ситуацию на экране.", "Прочитайте шаги: что сказать и какие документы показать.", "Действуйте по подсказке спокойно и уверенно."]
+  },
+  {
+    id: "vyshmat",
+    img: "vyshmat.jpg",
+    art: ART_MATH,
+    title: "Вышмат: быстрый конспект",
+    short: "Формулы и признаки по высшей математике к экзамену",
+    price: PRICE,
+    payUrl: "https://link.payform.ru/?paymentLinkId=6de76d17-93f0-4402-9543-da245e77d7da",   // ссылка на оплату Продамус
+    shots: [],
+    about: "Конспект для подготовки к экзамену по высшей математике: пределы, производные, интегралы, ряды, дифференциальные уравнения, линейная алгебра. Нужную формулу или признак находишь поиском за пару секунд, и всё работает без интернета.",
+    steps: ["Выберите раздел или введите слово в поиск.", "Прочитайте формулу и короткое пояснение.", "Нажмите на формулу, чтобы скопировать её."]
+  }
+];
+while (APPS.length < 10) APPS.push({closed: true});
+// ============================================
+
+function artBox(a, extra){
+  return a.img
+    ? '<div class="art photo' + extra + '"><img src="' + esc(a.img) + '" alt="' + esc(a.title) + '"></div>'
+    : '<div class="art' + extra + '">' + a.art + '</div>';
+}
+var grid = document.getElementById("grid");
+var home = document.getElementById("home");
+var page = document.getElementById("page");
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+APPS.forEach(function(a){
+  if (a.closed) {
+    grid.insertAdjacentHTML("beforeend",
+      '<div class="card closed" aria-disabled="true"><div class="art">' + ART_SOON + '</div><h2>Скоро</h2><div class="s">Здесь появится новое приложение</div></div>');
+    return;
+  }
+  grid.insertAdjacentHTML("beforeend",
+    '<a class="card live" href="#' + a.id + '">' + artBox(a, '') + '<h2>' + esc(a.title) + '</h2><div class="s">' + esc(a.short) + '</div><div class="price">' + (a.price ? esc(a.price) : '<span class="soon">Цена скоро</span>') + '</div></a>');
+});
+
+function show(){
+  var id = location.hash.slice(1);
+  var a = APPS.filter(function(x){return x.id === id})[0];
+  if (!a) { page.style.display = "none"; home.style.display = ""; document.title = "WahWeb — приложения"; return; }
+  home.style.display = "none"; page.style.display = "block";
+  document.title = a.title + " — WahWeb";
+  var shots = a.shots.length
+    ? a.shots.map(function(s){return '<img src="' + esc(s) + '" alt="Скриншот приложения ' + esc(a.title) + '">'}).join("")
+    : [1,2,3].map(function(){return '<div class="shot">Здесь будет скриншот</div>'}).join("");
+  var ready = a.payUrl && a.price;
+  page.innerHTML =
+    '<a class="back" href="#">← Все приложения</a>' +
+    '<div class="top">' + artBox(a, ' hero') + '<div><h2>' + esc(a.title) + '</h2><p>' + esc(a.short) + '</p></div>' +
+    '<div class="buy"><div class="amount">' + (a.price ? esc(a.price) : 'Цена скоро') + '</div>' +
+    '<a class="btn" ' + (ready ? 'href="' + esc(a.payUrl) + '"' : 'aria-disabled="true"') + '>Купить</a>' +
+    '<div class="note">' + (ready ? 'После оплаты придёт чек и письмо со ссылкой для установки.' : 'Оплата пока не подключена.') + '</div></div></div>' +
+    '<div class="shots" role="list">' + shots + '</div>' +
+    '<section class="b"><h3>Для чего</h3><p>' + esc(a.about) + '</p></section>' +
+    '<section class="b"><h3>Как это работает</h3><ol>' + a.steps.map(function(s){return '<li>' + esc(s) + '</li>'}).join("") + '</ol></section>';
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
