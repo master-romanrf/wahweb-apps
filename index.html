@@ -46,8 +46,8 @@ header p{margin:0;color:var(--mute);max-width:46ch}
 .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
 .note{font-size:13px;color:var(--mute);max-width:30ch}
 .shots{display:flex;gap:12px;overflow-x:auto;padding:20px 0 8px}
-.shot{flex:0 0 auto;width:160px;aspect-ratio:9/19;border-radius:18px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;padding:8px;background:var(--card)}
-.shots img{flex:0 0 auto;width:160px;border-radius:18px;border:1px solid var(--line)}
+.shot{flex:0 0 auto;width:160px;aspect-ratio:1080/2168;border-radius:18px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;padding:8px;background:var(--card)}
+.shots img{flex:0 0 auto;width:160px;aspect-ratio:1080/2168;object-fit:cover;object-position:top;border-radius:18px;border:1px solid var(--line)}
 section.b{margin-top:24px;max-width:62ch}
 section.b h3{margin:0 0 8px;font-size:20px}
 ol{padding-left:22px;margin:0}
@@ -102,7 +102,7 @@ var APPS = [
     short: "Что делать, если вас остановил инспектор ДПС",
     price: PRICE,         // все приложения по одной цене (см. PRICE)
     payUrl: "https://link.payform.ru/?paymentLinkId=cf2de5c5-d0ef-43fe-9858-1195331da4f0",   // ссылка на оплату Продамус
-    shots: [],            // например ["screen1.png","screen2.png"]
+    shots: ["inspector-1.jpg", "inspector-2.jpg", "inspector-3.jpg"],
     about: "Справочник водителя: пошаговые подсказки на случай остановки инспектором ДПС. Открываете приложение и сразу видите, что говорить и что делать, без поиска в интернете.",
     steps: ["Выберите ситуацию на экране.", "Прочитайте шаги: что сказать и какие документы показать.", "Действуйте по подсказке спокойно и уверенно."]
   },
@@ -114,7 +114,7 @@ var APPS = [
     short: "Формулы и признаки по высшей математике к экзамену",
     price: PRICE,
     payUrl: "https://link.payform.ru/?paymentLinkId=6de76d17-93f0-4402-9543-da245e77d7da",   // ссылка на оплату Продамус
-    shots: [],
+    shots: ["vyshmat-1.jpg", "vyshmat-2.jpg", "vyshmat-3.jpg"],
     about: "Конспект для подготовки к экзамену по высшей математике: пределы, производные, интегралы, ряды, дифференциальные уравнения, линейная алгебра. Нужную формулу или признак находишь поиском за пару секунд, и всё работает без интернета.",
     steps: ["Выберите раздел или введите слово в поиск.", "Прочитайте формулу и короткое пояснение.", "Нажмите на формулу, чтобы скопировать её."]
   }
