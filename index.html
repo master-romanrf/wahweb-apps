@@ -67,7 +67,7 @@ footer .logo{font-size:15px}
 
 <main id="page" aria-live="polite"></main>
 
-<footer><span class="logo"><span class="wah">Wah</span><span class="web">Web</span></span><br>Оферта и политика конфиденциальности будут добавлены перед подключением оплаты.</footer>
+<footer><span class="logo"><span class="wah">Wah</span><span class="web">Web</span></span><br><a href="oferta.html">Публичная оферта</a> · <a href="privacy.html">Политика конфиденциальности</a></footer>
 </div>
 
 <script>
@@ -126,7 +126,7 @@ var APPS = [
     title: "Сейф",
     short: "Пароли, карты и заметки под вашим PIN-кодом",
     price: PRICE,
-    payUrl: "",   // сюда вставить ссылку на оплату Продамус, когда она будет создана
+    payUrl: "https://link.payform.ru/?paymentLinkId=6f4ca0bd-11df-4011-8cee-103cbb06eb61",   // ссылка на оплату Продамус
     shots: ["shot-1-vhod.png", "shot-2-spisok.png", "shot-3-novaya-zapis.png"],
     about: "Личный сейф для паролей, банковских карт и заметок. Данные шифруются на вашем телефоне (AES-256) и никуда не отправляются, приложение работает без интернета. Автоблокировка, скрытие записей, очистка буфера обмена, резервная копия в файл. PIN-код восстановить нельзя, поэтому делайте резервную копию. Не храните здесь CVV-коды карт.",
     steps: ["При первом входе придумайте PIN из 4 цифр.", "Добавляйте пароли, карты и заметки: они шифруются на вашем телефоне.", "Нажмите «Показать», чтобы увидеть запись, или копируйте нужное одним нажатием."]
@@ -171,7 +171,7 @@ function show(){
     '<div class="top">' + artBox(a, ' hero') + '<div><h2>' + esc(a.title) + '</h2><p>' + esc(a.short) + '</p></div>' +
     '<div class="buy"><div class="amount">' + (a.price ? esc(a.price) : 'Цена скоро') + '</div>' +
     '<a class="btn" ' + (ready ? 'href="' + esc(a.payUrl) + '"' : 'aria-disabled="true"') + '>Купить</a>' +
-    '<div class="note">' + (ready ? 'После оплаты придёт чек и письмо со ссылкой для установки.' : 'Оплата пока не подключена.') + '</div></div></div>' +
+    '<div class="note">' + (ready ? 'После оплаты придёт чек и письмо со ссылкой для установки. Нажимая «Купить», вы принимаете <a href="oferta.html">оферту</a>.' : 'Оплата пока не подключена.') + '</div></div></div>' +
     '<div class="shots" role="list">' + shots + '</div>' +
     '<section class="b"><h3>Для чего</h3><p>' + esc(a.about) + '</p></section>' +
     '<section class="b"><h3>Как это работает</h3><ol>' + a.steps.map(function(s){return '<li>' + esc(s) + '</li>'}).join("") + '</ol></section>';
