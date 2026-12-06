@@ -92,6 +92,11 @@ var ART_MATH = '<svg viewBox="0 0 200 150" role="img" aria-label="Интегра
 +'<rect width="200" height="150" fill="#1e1b4b"/><rect y="90" width="200" height="60" fill="#172554"/>'
 +'<g fill="#a3b1c6" font-family="Georgia,serif" font-size="16" opacity=".7"><text x="14" y="32">&#931;</text><text x="150" y="28">lim</text><text x="22" y="132">dx</text><text x="148" y="130">&#960;</text><text x="168" y="78">&#8734;</text></g>'
 +'<text x="100" y="118" font-size="112" text-anchor="middle" fill="#fbbf24" font-family="Georgia,serif">&#8747;</text></svg>';
+var ART_NOTE = '<svg viewBox="0 0 200 150" role="img" aria-label="Блокнот с текстом и курсором">'
++'<rect width="200" height="150" fill="#0f172a"/><rect x="38" y="20" width="124" height="110" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>'
++'<rect x="38" y="20" width="124" height="20" rx="10" fill="#334155"/><circle cx="52" cy="30" r="4" fill="#fbbf24"/><circle cx="66" cy="30" r="4" fill="#5b9bff"/>'
++'<g fill="#94a3b8"><rect x="52" y="54" width="70" height="6" rx="3"/><rect x="52" y="68" width="92" height="6" rx="3"/><rect x="52" y="82" width="56" height="6" rx="3"/><rect x="52" y="96" width="80" height="6" rx="3"/></g>'
++'<rect x="136" y="94" width="5" height="12" fill="#fbbf24"/></svg>';
 var ART_SAFE = '<svg viewBox="0 0 200 150" role="img" aria-label="Золотой замок"><rect width="200" height="150" fill="#0b1226"/><path d="M78 66V50a22 22 0 0 1 44 0v16" fill="none" stroke="#fbbf24" stroke-width="9"/><rect x="62" y="64" width="76" height="52" rx="10" fill="#fbbf24"/><circle cx="100" cy="86" r="7" fill="#0b1226"/><rect x="97" y="90" width="6" height="14" fill="#0b1226"/></svg>';
 var PRICE = "499 ₽";   // единая цена всех приложений
 var APPS = [
@@ -142,6 +147,18 @@ var APPS = [
     shots: ["corolla-1.jpg", "corolla-2.jpg", "corolla-3.jpg"],
     about: "Приложение для владельца Toyota Corolla 150. Калькулятор ТО по пробегу для моторов 1.4, 1.6 и 1.8 учитывает тяжёлые условия езды и считает от последней записи в журнале. Журнал обслуживания хранится только на вашем телефоне. Есть чек-лист перед поездкой, советы по ТО, маслу и типичным болячкам с поиском и справочник кодов ошибок OBD-II. Это справочный материал: интервалы и моменты затяжки сверяйте с руководством на свой мотор. Неофициальное приложение, не связано с Toyota Motor Corporation.",
     steps: ["Впишите пробег и выберите двигатель: приложение покажет, что менять сейчас, а что скоро.", "Записывайте замены в журнал: дальше расчёт идёт от последней записи.", "Перед поездкой пройдите чек-лист, а при ошибке на панели найдите код в разделе «Ошибки»."]
+  },
+  {
+    id: "quicknote",
+    img: "card-quicknote.jpg",
+    art: ART_NOTE,
+    title: "QuickNote Pro",
+    short: "Блокнот и редактор текста и кода для телефона",
+    price: PRICE,
+    payUrl: "https://link.payform.ru/?paymentLinkId=ef586693-627b-4086-9f86-e582d9c70bf3",   // ссылка на оплату Продамус
+    shots: [],
+    about: "Быстрый блокнот с вкладками для текста и кода: нумерация строк, поиск и замена (в том числе по регулярным выражениям), переход к строке, открытие и сохранение файлов на устройстве, предпросмотр HTML, светлая и тёмная темы, настройка шрифта. Заметки сохраняются автоматически.",
+    steps: ["Создайте документ или откройте файл с телефона.", "Работайте во вкладках: ищите, заменяйте, переходите к нужной строке.", "Сохраните результат в файл на устройстве."]
   }
 ];
 while (APPS.length < 10) APPS.push({closed: true});
