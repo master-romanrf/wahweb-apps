@@ -74,15 +74,6 @@ li{margin-bottom:6px}
 footer{margin-top:40px;color:var(--onbg2);font-size:13px;background:rgba(15,17,50,.5);border-radius:14px;padding:14px 16px}
 footer a{color:var(--onbg)}
 footer .logo{font-size:15px}
-
-/* Стили для скрытой админки */
-#admin-panel { display: none; margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.4); border: 1px dashed #ffd24a; border-radius: 12px; }
-#admin-panel h3 { margin-top: 0; color: #ffd24a; font-size: 16px; }
-#admin-panel p { font-size: 13px; color: var(--mute); margin-bottom: 10px; }
-#admin-panel .btns { display: flex; gap: 10px; flex-wrap: wrap; }
-#admin-panel .btns button { flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
-#admin-panel .btns .export { background: #ffd24a; color: #2a2000; }
-#admin-panel .btns .import { background: #5b9bff; color: #fff; }
 </style>
 </head>
 <body>
@@ -106,25 +97,12 @@ footer .logo{font-size:15px}
   <p>Более 240 нейросетей* для картинок, видео, музыки и текста. Без абонентской платы: оплата только за то, что вы создаёте*.</p>
   <a class="go" href="https://bratuha.ru/?ref=1FC45963" target="_blank" rel="sponsored noopener">Открыть сервис</a>
   <p class="fine">* По данным сервиса. Сервис сторонний: условия и цены смотрите на его сайте. Названия нейросетей принадлежат их владельцам.</p>
+  <!-- ПРОВЕРИТЬ: «более 240» и «без абонентской платы» сверить на сайте сервиса; при необходимости добавить маркировку рекламы (erid, данные рекламодателя). -->
 </aside></main>
 
 <main id="page" aria-live="polite"></main>
 
-<footer>
-  <span class="logo" id="secret-logo" style="cursor:pointer; user-select:none;"><span class="wah">Wah</span><span class="web">Web</span></span><br>
-  <a href="oferta.html">Публичная оферта</a> · <a href="privacy.html">Политика конфиденциальности</a>
-  
-  <!-- Скрытая панель управления -->
-  <div id="admin-panel">
-    <h3>⚙️ Панель управления (Бэкап)</h3>
-    <p>Скачайте резервную копию настроек магазина (файл .txt). При переустановке загрузите его обратно, чтобы восстановить данные.</p>
-    <div class="btns">
-      <button class="export" id="exportBtn">💾 Скачать</button>
-      <button class="import" id="importBtn">📂 Загрузить</button>
-      <input type="file" id="fileInput" accept=".txt,.json,text/plain,application/json" style="display: none;">
-    </div>
-  </div>
-</footer>
+<footer><span class="logo"><span class="wah">Wah</span><span class="web">Web</span></span><br><a href="oferta.html">Публичная оферта</a> · <a href="privacy.html">Политика конфиденциальности</a></footer>
 </div>
 
 <script>
@@ -155,17 +133,20 @@ var ART_NOTE = '<svg viewBox="0 0 200 150" role="img" aria-label="Блокнот
 +'<g fill="#94a3b8"><rect x="52" y="54" width="70" height="6" rx="3"/><rect x="52" y="68" width="92" height="6" rx="3"/><rect x="52" y="82" width="56" height="6" rx="3"/><rect x="52" y="96" width="80" height="6" rx="3"/></g>'
 +'<rect x="136" y="94" width="5" height="12" fill="#fbbf24"/></svg>';
 var ART_SAFE = '<svg viewBox="0 0 200 150" role="img" aria-label="Золотой замок"><rect width="200" height="150" fill="#0b1226"/><path d="M78 66V50a22 22 0 0 1 44 0v16" fill="none" stroke="#fbbf24" stroke-width="9"/><rect x="62" y="64" width="76" height="52" rx="10" fill="#fbbf24"/><circle cx="100" cy="86" r="7" fill="#0b1226"/><rect x="97" y="90" width="6" height="14" fill="#0b1226"/></svg>';
-
-var PRICE = "499 ₽";
+var ART_WASH = '<svg viewBox="0 0 200 150" role="img" aria-label="Стиральная машина с кодом ошибки на дисплее">'
++'<rect width="200" height="150" fill="#0b1a38"/><rect x="48" y="14" width="104" height="124" rx="10" fill="#e8edf5"/>'
++'<rect x="58" y="24" width="84" height="20" rx="4" fill="#07101f"/><text x="100" y="40" font-size="15" font-weight="800" font-family="ui-monospace,Consolas,monospace" fill="#ff8a1f" text-anchor="middle">4E</text>'
++'<circle cx="100" cy="90" r="34" fill="#9fb0c8"/><circle cx="100" cy="90" r="28" fill="#0b1a38"/><path d="M82 96q18-24 36 0" fill="none" stroke="#00e5ff" stroke-width="5" stroke-linecap="round"/></svg>';
+var PRICE = "499 ₽";   // единая цена всех приложений
 var APPS = [
   {
     id: "inspector-stop",
-    img: "inspector.jpg",
+    img: "inspector.jpg",   // картинка карточки (квадрат); если файла нет, показывается рисунок art
     art: ART_INSPECTOR,
     title: "Инспектор, стоп!",
     short: "Что делать, если вас остановил инспектор ДПС",
-    price: PRICE,
-    payUrl: "https://link.payform.ru/?paymentLinkId=cf2de5c5-d0ef-43fe-9858-1195331da4f0",
+    price: PRICE,         // все приложения по одной цене (см. PRICE)
+    payUrl: "https://link.payform.ru/?paymentLinkId=cf2de5c5-d0ef-43fe-9858-1195331da4f0",   // ссылка на оплату Продамус
     shots: ["inspector-1.jpg", "inspector-2.jpg", "inspector-3.jpg"],
     about: "Справочник водителя: пошаговые подсказки на случай остановки инспектором ДПС. Открываете приложение и сразу видите, что говорить и что делать, без поиска в интернете.",
     steps: ["Выберите ситуацию на экране.", "Прочитайте шаги: что сказать и какие документы показать.", "Действуйте по подсказке спокойно и уверенно."]
@@ -177,7 +158,7 @@ var APPS = [
     title: "Вышмат: быстрый конспект",
     short: "Формулы и признаки по высшей математике к экзамену",
     price: PRICE,
-    payUrl: "https://link.payform.ru/?paymentLinkId=6de76d17-93f0-4402-9543-da245e77d7da",
+    payUrl: "https://link.payform.ru/?paymentLinkId=6de76d17-93f0-4402-9543-da245e77d7da",   // ссылка на оплату Продамус
     shots: ["vyshmat-1.jpg", "vyshmat-2.jpg", "vyshmat-3.jpg"],
     about: "Конспект для подготовки к экзамену по высшей математике: пределы, производные, интегралы, ряды, дифференциальные уравнения, линейная алгебра. Нужную формулу или признак находишь поиском за пару секунд, и всё работает без интернета.",
     steps: ["Выберите раздел или введите слово в поиск.", "Прочитайте формулу и короткое пояснение.", "Нажмите на формулу, чтобы скопировать её."]
@@ -189,7 +170,7 @@ var APPS = [
     title: "Сейф",
     short: "Пароли, карты и заметки под вашим PIN-кодом",
     price: PRICE,
-    payUrl: "https://link.payform.ru/?paymentLinkId=6f4ca0bd-11df-4011-8cee-103cbb06eb61",
+    payUrl: "https://link.payform.ru/?paymentLinkId=6f4ca0bd-11df-4011-8cee-103cbb06eb61",   // ссылка на оплату Продамус
     shots: ["shot-1-vhod.png", "shot-2-spisok.png", "shot-3-novaya-zapis.png"],
     about: "Личный сейф для паролей, банковских карт и заметок. Данные шифруются на вашем телефоне (AES-256) и никуда не отправляются, приложение работает без интернета. Автоблокировка, скрытие записей, очистка буфера обмена, резервная копия в файл. PIN-код восстановить нельзя, поэтому делайте резервную копию. Не храните здесь CVV-коды карт.",
     steps: ["При первом входе придумайте PIN из 4 цифр.", "Добавляйте пароли, карты и заметки: они шифруются на вашем телефоне.", "Нажмите «Показать», чтобы увидеть запись, или копируйте нужное одним нажатием."]
@@ -201,7 +182,7 @@ var APPS = [
     title: "Гараж: Corolla 150",
     short: "ТО по пробегу, журнал и советы для Toyota Corolla 150",
     price: PRICE,
-    payUrl: "https://link.payform.ru/?paymentLinkId=350e89df-b340-450e-9769-d7db51b70e5a",
+    payUrl: "https://link.payform.ru/?paymentLinkId=350e89df-b340-450e-9769-d7db51b70e5a",   // ссылка на оплату Продамус
     shots: ["corolla-1.jpg", "corolla-2.jpg", "corolla-3.jpg"],
     about: "Приложение для владельца Toyota Corolla 150. Калькулятор ТО по пробегу для моторов 1.4, 1.6 и 1.8 учитывает тяжёлые условия езды и считает от последней записи в журнале. Журнал обслуживания хранится только на вашем телефоне. Есть чек-лист перед поездкой, советы по ТО, маслу и типичным болячкам с поиском и справочник кодов ошибок OBD-II. Это справочный материал: интервалы и моменты затяжки сверяйте с руководством на свой мотор. Неофициальное приложение, не связано с Toyota Motor Corporation.",
     steps: ["Впишите пробег и выберите двигатель: приложение покажет, что менять сейчас, а что скоро.", "Записывайте замены в журнал: дальше расчёт идёт от последней записи.", "Перед поездкой пройдите чек-лист, а при ошибке на панели найдите код в разделе «Ошибки»."]
@@ -213,40 +194,30 @@ var APPS = [
     title: "QuickNote Pro",
     short: "Блокнот и редактор текста и кода для телефона",
     price: PRICE,
-    payUrl: "https://link.payform.ru/?paymentLinkId=ef586693-627b-4086-9f86-e582d9c70bf3",
+    payUrl: "https://link.payform.ru/?paymentLinkId=ef586693-627b-4086-9f86-e582d9c70bf3",   // ссылка на оплату Продамус
     shots: ["quicknote-1.jpg", "quicknote-2.jpg", "quicknote-3.jpg"],
     about: "Быстрый блокнот с вкладками для текста и кода: нумерация строк, поиск и замена (в том числе по регулярным выражениям), переход к строке, открытие и сохранение файлов на устройстве, предпросмотр HTML, светлая и тёмная темы, настройка шрифта. Заметки сохраняются автоматически.",
     steps: ["Создайте документ или откройте файл с телефона.", "Работайте во вкладках: ищите, заменяйте, переходите к нужной строке.", "Сохраните результат в файл на устройстве."]
+  },
+  {
+    id: "oshibki-stiralok",
+    img: "card-oshibki.jpg",
+    art: ART_WASH,
+    title: "Коды ошибок стиральных машин",
+    short: "Samsung и LG: что значит код и что проверить самому",
+    price: PRICE,
+    payUrl: "https://link.payform.ru/?paymentLinkId=2e433b2b-0e2b-405f-8d48-236e56f58909",   // ссылка на оплату Продамус
+    shots: ["oshibki-1.jpg", "oshibki-2.jpg", "oshibki-3.jpg"],
+    about: "Справочник по кодам ошибок стиральных машин Samsung и LG: что значит код на дисплее и какие безопасные проверки сделать самому до вызова мастера. Поиск по коду, подсказки по симптомам (не сливает, не отжимает, течёт, шумит) и советы по уходу. Работает без интернета. Справочные материалы: коды могут отличаться у разных моделей, сверяйтесь с инструкцией вашей машины.",
+    steps: ["Введите код с дисплея (например, 4E, UE или dE).", "Прочитайте, что он значит, и выполните безопасные проверки.", "Если не помогло, приложение подскажет, когда нужен мастер."]
   }
 ];
 while (APPS.length < 10) APPS.push({closed: true});
 // ============================================
 
-// --- СИСТЕМА СОХРАНЕНИЯ ---
-var STORAGE_KEY = 'wahwebStore.v1';
-var storeData = { apps: APPS }; // Сохраняем массив приложений
-
-function saveStore() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(storeData)); } catch(e) {}
-}
-
-// При загрузке проверяем, есть ли сохраненные данные
-function loadStore() {
-  try {
-    var raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      var parsed = JSON.parse(raw);
-      if (parsed && parsed.apps) {
-        APPS = parsed.apps; // Подменяем массив на сохраненный
-      }
-    }
-  } catch(e) {}
-}
-loadStore();
-
 function artBox(a, extra){
   return a.img
-    ? '<div class="art photo' + extra + '"><img src="' + esc(a.img) + '" alt="' + esc(a.title) + '" onerror="this.style.display=\'none\'; this.parentNode.innerHTML=\'' + a.art.replace(/'/g, "\\'") + '\';"> </div>'
+    ? '<div class="art photo' + extra + '"><img src="' + esc(a.img) + '" alt="' + esc(a.title) + '"></div>'
     : '<div class="art' + extra + '">' + a.art + '</div>';
 }
 var grid = document.getElementById("grid");
@@ -256,19 +227,15 @@ var intro = document.getElementById("intro");
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
-function renderGrid() {
-  grid.innerHTML = '';
-  APPS.forEach(function(a){
-    if (a.closed) {
-      grid.insertAdjacentHTML("beforeend",
-        '<div class="card closed" aria-disabled="true"><div class="art">' + ART_SOON + '</div><h2>Скоро</h2><div class="s">Здесь появится новое приложение</div></div>');
-      return;
-    }
+APPS.forEach(function(a){
+  if (a.closed) {
     grid.insertAdjacentHTML("beforeend",
-      '<a class="card live" href="#' + a.id + '">' + artBox(a, '') + '<h2>' + esc(a.title) + '</h2><div class="s">' + esc(a.short) + '</div><div class="price">' + (a.price ? esc(a.price) : '<span class="soon">Цена скоро</span>') + '</div></a>');
-  });
-}
-renderGrid();
+      '<div class="card closed" aria-disabled="true"><div class="art">' + ART_SOON + '</div><h2>Скоро</h2><div class="s">Здесь появится новое приложение</div></div>');
+    return;
+  }
+  grid.insertAdjacentHTML("beforeend",
+    '<a class="card live" href="#' + a.id + '">' + artBox(a, '') + '<h2>' + esc(a.title) + '</h2><div class="s">' + esc(a.short) + '</div><div class="price">' + (a.price ? esc(a.price) : '<span class="soon">Цена скоро</span>') + '</div></a>');
+});
 
 function show(){
   var id = location.hash.slice(1);
@@ -277,7 +244,7 @@ function show(){
   intro.style.display = "none"; home.style.display = "none"; page.style.display = "block";
   document.title = a.title + " — WahWeb";
   var shots = a.shots.length
-    ? a.shots.map(function(s){return '<img src="' + esc(s) + '" alt="Скриншот приложения ' + esc(a.title) + '" onerror="this.style.display=\'none\'; this.parentNode.insertAdjacentHTML(\'beforeend\', \'<div class=&quot;shot&quot;>Здесь будет скриншот</div>\')">'}).join("")
+    ? a.shots.map(function(s){return '<img src="' + esc(s) + '" alt="Скриншот приложения ' + esc(a.title) + '">'}).join("")
     : [1,2,3].map(function(){return '<div class="shot">Здесь будет скриншот</div>'}).join("");
   var ready = a.payUrl && a.price;
   page.innerHTML =
@@ -293,67 +260,6 @@ function show(){
 }
 window.addEventListener("hashchange", show);
 show();
-
-// --- АДМИН-ПАНЕЛЬ (Скрытая) ---
-var clickCount = 0;
-document.getElementById('secret-logo').addEventListener('click', function() {
-  clickCount++;
-  if (clickCount >= 5) {
-    var panel = document.getElementById('admin-panel');
-    panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
-    clickCount = 0;
-  }
-  setTimeout(function(){ clickCount = 0; }, 2000); // Сброс, если не успел нажать 5 раз
-});
-
-// Экспорт
-document.getElementById('exportBtn').addEventListener('click', function() {
-  var date = new Date();
-  var dateStr = date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
-  var fileName = "Backup_WahWeb_Shop_" + dateStr + ".txt"; // Меняем на .txt для совместимости
-
-  var dataStr = "data:text/plain;charset=utf-8," + encodeURIComponent(JSON.stringify(storeData, null, 2));
-  var dlAnchorElem = document.createElement('a');
-  dlAnchorElem.setAttribute("href", dataStr);
-  dlAnchorElem.setAttribute("download", fileName);
-  dlAnchorElem.style.display = 'none';
-  document.body.appendChild(dlAnchorElem);
-  dlAnchorElem.click();
-  document.body.removeChild(dlAnchorElem);
-  alert('Файл ' + fileName + ' сохранен в папку "Загрузки"');
-});
-
-// Импорт
-document.getElementById('importBtn').addEventListener('click', function() {
-  document.getElementById('fileInput').value = '';
-  document.getElementById('fileInput').click();
-});
-
-document.getElementById('fileInput').addEventListener('change', function(e) {
-  var file = e.target.files[0];
-  if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(e) {
-    try {
-      var importedData = JSON.parse(e.target.result);
-      if (importedData && importedData.apps) {
-        if(confirm('Вы уверены, что хотите заменить текущие настройки магазина данными из файла?')) {
-          APPS = importedData.apps;
-          storeData.apps = APPS;
-          saveStore();
-          renderGrid(); // Перерисовываем витрину
-          show();       // Перерисовываем текущую страницу, если она открыта
-          alert('Магазин успешно восстановлен!');
-        }
-      } else {
-        alert('Ошибка: Неверный формат файла.');
-      }
-    } catch (err) {
-      alert('Ошибка при чтении файла.');
-    }
-  };
-  reader.readAsText(file);
-});
 </script>
 </body>
-                                                                                  </html>
+</html>
