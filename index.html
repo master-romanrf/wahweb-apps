@@ -66,6 +66,7 @@ header .lead{color:var(--onbg);font-size:18px;font-weight:700;margin-bottom:8px}
 .art svg,.art img{width:100%;height:100%;display:block}
 .art img{object-fit:cover}
 .art.photo{aspect-ratio:1/1;background:var(--line)}
+.art.photo svg{display:none}
 .card.closed .art{background:rgba(255,255,255,.14);opacity:1}
 .hero{flex:0 0 200px;max-width:100%}
 .card h2{margin:6px 4px 0;font-size:17px;line-height:1.25}
@@ -117,32 +118,38 @@ footer .logo{font-size:15px}
   <p><a href="#" style="text-decoration:none"><span class="logo" aria-label="WahWeb"><span class="wah">Wah</span><span class="web">Web</span></span></a></p>
   <h1>Приложения WahWeb для Android и iPhone — установка из браузера</h1>
   <div id="intro">
-    <p class="lead">Полезные PWA-приложения на каждый день</p>
-    <ul class="plat">
-      <li><b>Android:</b> откройте ссылку в Chrome и нажмите «Установить приложение»</li>
-      <li><b>iPhone (iOS):</b> откройте в Safari, «Поделиться» → «На экран Домой»</li>
-    </ul>
-    <p>Устанавливаются прямо из браузера, без Google Play и App Store. Работают офлайн, оплата картой в один клик. Выберите приложение, посмотрите скриншоты и купите.</p>
+  <p class="lead">Полезные PWA-приложения на каждый день</p>
+  <ul class="plat">
+    <li><b>Android:</b> откройте ссылку в Chrome и нажмите «Установить приложение»</li>
+    <li><b>iPhone (iOS):</b> откройте в Safari, «Поделиться» → «На экран Домой»</li>
+  </ul>
+  <p>Устанавливаются прямо из браузера, без Google Play и App Store. Работают офлайн, оплата картой в один клик. Выберите приложение, посмотрите скриншоты и купите.</p>
   </div>
 </header>
 
-<main id="home">
-  <div class="grid" id="grid"></div>
-  <aside class="promo" aria-label="Реклама">
-    <span class="tag">Реклама</span>
-    <h2>Бонус покупателям нашего магазина: все нейросети в одном месте</h2>
-    <p>Более 240 нейросетей* для картинок, видео, музыки и текста. Без абонентской платы: оплата только за то, что вы создаёте*.</p>
-    <a class="go" href="https://bratuha.ru/?ref=1FC45963" target="_blank" rel="sponsored noopener noreferrer">Открыть сервис</a>
-    <p class="fine">* По данным сервиса. Сервис сторонний: условия и цены смотрите на его сайте. Названия нейросетей принадлежат их владельцам.</p>
-  </aside>
-</main>
+<main id="home"><div class="grid" id="grid">
+<a class="card live" href="#inspector-stop"><div class="art photo"><img src="inspector.jpg" alt="Инспектор, стоп! — справочник водителя при остановке ДПС" loading="lazy" width="400" height="400" onerror="this.closest('.art').classList.remove('photo');this.remove()"><svg viewBox="0 0 200 150" role="img" aria-label="Весёлый инспектор с жезлом на дороге"><rect width="200" height="150" fill="#bfe3ff"/><circle cx="168" cy="26" r="13" fill="#ffd24a"/><path d="M0 86h200v64H0z" fill="#3d4654"/><path d="M0 86h200v4H0z" fill="#8fbf6a"/><g fill="#fff"><rect x="93" y="96" width="14" height="4" rx="1"/><rect x="89" y="109" width="22" height="5" rx="1"/><rect x="83" y="127" width="34" height="7" rx="1"/></g><rect x="36" y="72" width="4" height="48" fill="#8a949e"/><polygon points="52.8,64.1 44.1,72.8 31.9,72.8 23.2,64.1 23.2,51.9 31.9,43.2 44.1,43.2 52.8,51.9" fill="#d62d2d" stroke="#fff" stroke-width="2"/><text x="38" y="61" font-size="8.5" font-weight="800" font-family="system-ui,sans-serif" fill="#fff" text-anchor="middle">СТОП</text><rect x="86" y="108" width="11" height="26" rx="3" fill="#26324a"/><rect x="103" y="108" width="11" height="26" rx="3" fill="#26324a"/><rect x="83" y="131" width="16" height="7" rx="3" fill="#111"/><rect x="101" y="131" width="16" height="7" rx="3" fill="#111"/><line x1="78" y1="76" x2="72" y2="104" stroke="#5b7ea8" stroke-width="10" stroke-linecap="round"/><circle cx="72" cy="106" r="5" fill="#f4c7a1"/><rect x="76" y="62" width="48" height="52" rx="10" fill="#5b7ea8"/><rect x="76" y="92" width="48" height="6" fill="#e9eef3"/><rect x="95" y="90" width="10" height="10" rx="2" fill="#ffd24a"/><line x1="122" y1="74" x2="148" y2="48" stroke="#5b7ea8" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="46" r="5.5" fill="#f4c7a1"/><line x1="152" y1="44" x2="170" y2="14" stroke="#111" stroke-width="6" stroke-linecap="round"/><line x1="152" y1="44" x2="170" y2="14" stroke="#fff" stroke-width="6" stroke-dasharray="5 5"/><circle cx="100" cy="48" r="17" fill="#f4c7a1"/><circle cx="94" cy="52" r="2" fill="#222"/><circle cx="106" cy="52" r="2" fill="#222"/><path d="M93 58q7 7 14 0" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/><path d="M79 42q21-30 42 0z" fill="#3a5a8c"/><rect x="79" y="39" width="42" height="7" fill="#e9eef3"/><ellipse cx="100" cy="46" rx="23" ry="5" fill="#1d2b44"/><circle cx="100" cy="31" r="4" fill="#ffd24a"/></svg></div><h2>Инспектор, стоп!</h2><div class="s">Что делать, если вас остановил инспектор ДПС</div><div class="price">499 ₽</div></a>
+<a class="card live" href="#vyshmat"><div class="art photo"><img src="vyshmat.jpg" alt="Вышмат: быстрый конспект — формулы по высшей математике" loading="lazy" width="400" height="400" onerror="this.closest('.art').classList.remove('photo');this.remove()"><svg viewBox="0 0 200 150" role="img" aria-label="Интеграл и формулы на тёмном фоне"><rect width="200" height="150" fill="#1e1b4b"/><rect y="90" width="200" height="60" fill="#172554"/><g fill="#a3b1c6" font-family="Georgia,serif" font-size="16" opacity=".7"><text x="14" y="32">&#931;</text><text x="150" y="28">lim</text><text x="22" y="132">dx</text><text x="148" y="130">&#960;</text><text x="168" y="78">&#8734;</text></g><text x="100" y="118" font-size="112" text-anchor="middle" fill="#fbbf24" font-family="Georgia,serif">&#8747;</text></svg></div><h2>Вышмат: быстрый конспект</h2><div class="s">Формулы и признаки по высшей математике к экзамену</div><div class="price">499 ₽</div></a>
+<a class="card live" href="#sejf"><div class="art photo"><img src="card-sejf.jpg" alt="Сейф — пароли и карты под PIN-кодом" loading="lazy" width="400" height="400" onerror="this.closest('.art').classList.remove('photo');this.remove()"><svg viewBox="0 0 200 150" role="img" aria-label="Золотой замок"><rect width="200" height="150" fill="#0b1226"/><path d="M78 66V50a22 22 0 0 1 44 0v16" fill="none" stroke="#fbbf24" stroke-width="9"/><rect x="62" y="64" width="76" height="52" rx="10" fill="#fbbf24"/><circle cx="100" cy="86" r="7" fill="#0b1226"/><rect x="97" y="90" width="6" height="14" fill="#0b1226"/></svg></div><h2>Сейф</h2><div class="s">Пароли, карты и заметки под вашим PIN-кодом</div><div class="price">499 ₽</div></a>
+<a class="card live" href="#corolla-150"><div class="art photo"><img src="card-corolla.jpg" alt="Гараж: Corolla 150 — ТО по пробегу для Toyota Corolla" loading="lazy" width="400" height="400" onerror="this.closest('.art').classList.remove('photo');this.remove()"><svg viewBox="0 0 200 150" role="img" aria-label="Автомобиль"><rect width="200" height="150" fill="#14213d"/><path d="M36 92l16-28h68l22 28h20v20H30V92z" fill="#e5e5e5"/><path d="M56 68h56l14 20H46z" fill="#1b263b"/><circle cx="62" cy="112" r="14" fill="#111" stroke="#fca311" stroke-width="4"/><circle cx="138" cy="112" r="14" fill="#111" stroke="#fca311" stroke-width="4"/><rect x="150" y="96" width="10" height="6" rx="2" fill="#fca311"/></svg></div><h2>Гараж: Corolla 150</h2><div class="s">ТО по пробегу, журнал и советы для Toyota Corolla 150</div><div class="price">499 ₽</div></a>
+<a class="card live" href="#quicknote"><div class="art photo"><img src="card-quicknote.jpg" alt="QuickNote Pro — блокнот и редактор текста и кода" loading="lazy" width="400" height="400" onerror="this.closest('.art').classList.remove('photo');this.remove()"><svg viewBox="0 0 200 150" role="img" aria-label="Блокнот с текстом и курсором"><rect width="200" height="150" fill="#0f172a"/><rect x="38" y="20" width="124" height="110" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/><rect x="38" y="20" width="124" height="20" rx="10" fill="#334155"/><circle cx="52" cy="30" r="4" fill="#fbbf24"/><circle cx="66" cy="30" r="4" fill="#5b9bff"/><g fill="#94a3b8"><rect x="52" y="54" width="70" height="6" rx="3"/><rect x="52" y="68" width="92" height="6" rx="3"/><rect x="52" y="82" width="56" height="6" rx="3"/><rect x="52" y="96" width="80" height="6" rx="3"/></g><rect x="136" y="94" width="5" height="12" fill="#fbbf24"/></svg></div><h2>QuickNote Pro</h2><div class="s">Блокнот и редактор текста и кода для телефона</div><div class="price">499 ₽</div></a>
+<a class="card live" href="#oshibki-stiralok"><div class="art photo"><img src="card-oshibki.jpg" alt="Коды ошибок стиральных машин Samsung и LG" loading="lazy" width="400" height="400" onerror="this.closest('.art').classList.remove('photo');this.remove()"><svg viewBox="0 0 200 150" role="img" aria-label="Стиральная машина с кодом ошибки на дисплее"><rect width="200" height="150" fill="#0b1a38"/><rect x="48" y="14" width="104" height="124" rx="10" fill="#e8edf5"/><rect x="58" y="24" width="84" height="20" rx="4" fill="#07101f"/><text x="100" y="40" font-size="15" font-weight="800" font-family="ui-monospace,Consolas,monospace" fill="#ff8a1f" text-anchor="middle">4E</text><circle cx="100" cy="90" r="34" fill="#9fb0c8"/><circle cx="100" cy="90" r="28" fill="#0b1a38"/><path d="M82 96q18-24 36 0" fill="none" stroke="#00e5ff" stroke-width="5" stroke-linecap="round"/></svg></div><h2>Коды ошибок стиральных машин</h2><div class="s">Samsung и LG: что значит код и что проверить самому</div><div class="price">499 ₽</div></a>
+<div class="card closed" aria-disabled="true"><div class="art"><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="64" y="34" width="72" height="72" rx="14" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 6"/><text x="100" y="88" font-size="48" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor" text-anchor="middle">?</text></svg></div><h2>Скоро</h2><div class="s">Здесь появится новое приложение</div></div>
+<div class="card closed" aria-disabled="true"><div class="art"><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="64" y="34" width="72" height="72" rx="14" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 6"/><text x="100" y="88" font-size="48" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor" text-anchor="middle">?</text></svg></div><h2>Скоро</h2><div class="s">Здесь появится новое приложение</div></div>
+<div class="card closed" aria-disabled="true"><div class="art"><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="64" y="34" width="72" height="72" rx="14" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 6"/><text x="100" y="88" font-size="48" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor" text-anchor="middle">?</text></svg></div><h2>Скоро</h2><div class="s">Здесь появится новое приложение</div></div>
+<div class="card closed" aria-disabled="true"><div class="art"><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="64" y="34" width="72" height="72" rx="14" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 6"/><text x="100" y="88" font-size="48" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor" text-anchor="middle">?</text></svg></div><h2>Скоро</h2><div class="s">Здесь появится новое приложение</div></div>
+</div>
+<aside class="promo" aria-label="Реклама">
+  <span class="tag">Реклама</span>
+  <h2>Бонус покупателям нашего магазина: все нейросети в одном месте</h2>
+  <p>Более 240 нейросетей* для картинок, видео, музыки и текста. Без абонентской платы: оплата только за то, что вы создаёте*.</p>
+  <a class="go" href="https://bratuha.ru/?ref=1FC45963" target="_blank" rel="sponsored noopener noreferrer">Открыть сервис</a>
+  <p class="fine">* По данным сервиса. Сервис сторонний: условия и цены смотрите на его сайте. Названия нейросетей принадлежат их владельцам.</p>
+</aside></main>
 
 <main id="page" aria-live="polite"></main>
 
-<footer>
-  <span class="logo"><span class="wah">Wah</span><span class="web">Web</span></span><br>
-  <a href="oferta.html">Публичная оферта</a> · <a href="privacy.html">Политика конфиденциальности</a>
-</footer>
+<footer><span class="logo"><span class="wah">Wah</span><span class="web">Web</span></span><br><a href="oferta.html">Публичная оферта</a> · <a href="privacy.html">Политика конфиденциальности</a></footer>
 </div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Увеличенный скриншот">
@@ -166,36 +173,23 @@ var ART_INSPECTOR = '<svg viewBox="0 0 200 150" role="img" aria-label="Весё�
 +'<circle cx="100" cy="48" r="17" fill="#f4c7a1"/><circle cx="94" cy="52" r="2" fill="#222"/><circle cx="106" cy="52" r="2" fill="#222"/>'
 +'<path d="M93 58q7 7 14 0" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>'
 +'<path d="M79 42q21-30 42 0z" fill="#3a5a8c"/><rect x="79" y="39" width="42" height="7" fill="#e9eef3"/><ellipse cx="100" cy="46" rx="23" ry="5" fill="#1d2b44"/><circle cx="100" cy="31" r="4" fill="#ffd24a"/></svg>';
-
 var ART_SOON = '<svg viewBox="0 0 200 150" aria-hidden="true"><rect x="64" y="34" width="72" height="72" rx="14" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 6"/><text x="100" y="88" font-size="48" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor" text-anchor="middle">?</text></svg>';
-
 var ART_MATH = '<svg viewBox="0 0 200 150" role="img" aria-label="Интеграл и формулы на тёмном фоне">'
 +'<rect width="200" height="150" fill="#1e1b4b"/><rect y="90" width="200" height="60" fill="#172554"/>'
 +'<g fill="#a3b1c6" font-family="Georgia,serif" font-size="16" opacity=".7"><text x="14" y="32">&#931;</text><text x="150" y="28">lim</text><text x="22" y="132">dx</text><text x="148" y="130">&#960;</text><text x="168" y="78">&#8734;</text></g>'
 +'<text x="100" y="118" font-size="112" text-anchor="middle" fill="#fbbf24" font-family="Georgia,serif">&#8747;</text></svg>';
-
 var ART_NOTE = '<svg viewBox="0 0 200 150" role="img" aria-label="Блокнот с текстом и курсором">'
 +'<rect width="200" height="150" fill="#0f172a"/><rect x="38" y="20" width="124" height="110" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>'
 +'<rect x="38" y="20" width="124" height="20" rx="10" fill="#334155"/><circle cx="52" cy="30" r="4" fill="#fbbf24"/><circle cx="66" cy="30" r="4" fill="#5b9bff"/>'
 +'<g fill="#94a3b8"><rect x="52" y="54" width="70" height="6" rx="3"/><rect x="52" y="68" width="92" height="6" rx="3"/><rect x="52" y="82" width="56" height="6" rx="3"/><rect x="52" y="96" width="80" height="6" rx="3"/></g>'
 +'<rect x="136" y="94" width="5" height="12" fill="#fbbf24"/></svg>';
-
 var ART_SAFE = '<svg viewBox="0 0 200 150" role="img" aria-label="Золотой замок"><rect width="200" height="150" fill="#0b1226"/><path d="M78 66V50a22 22 0 0 1 44 0v16" fill="none" stroke="#fbbf24" stroke-width="9"/><rect x="62" y="64" width="76" height="52" rx="10" fill="#fbbf24"/><circle cx="100" cy="86" r="7" fill="#0b1226"/><rect x="97" y="90" width="6" height="14" fill="#0b1226"/></svg>';
-
 var ART_WASH = '<svg viewBox="0 0 200 150" role="img" aria-label="Стиральная машина с кодом ошибки на дисплее">'
 +'<rect width="200" height="150" fill="#0b1a38"/><rect x="48" y="14" width="104" height="124" rx="10" fill="#e8edf5"/>'
 +'<rect x="58" y="24" width="84" height="20" rx="4" fill="#07101f"/><text x="100" y="40" font-size="15" font-weight="800" font-family="ui-monospace,Consolas,monospace" fill="#ff8a1f" text-anchor="middle">4E</text>'
 +'<circle cx="100" cy="90" r="34" fill="#9fb0c8"/><circle cx="100" cy="90" r="28" fill="#0b1a38"/><path d="M82 96q18-24 36 0" fill="none" stroke="#00e5ff" stroke-width="5" stroke-linecap="round"/></svg>';
-
-var ART_CAR = '<svg viewBox="0 0 200 150" role="img" aria-label="Автомобиль и гаечный ключ">'
-+'<rect width="200" height="150" fill="#14213d"/>'
-+'<path d="M36 92l16-28h68l22 28h20v20H30V92z" fill="#e5e5e5"/>'
-+'<path d="M56 68h56l14 20H46z" fill="#1b263b"/>'
-+'<circle cx="62" cy="112" r="14" fill="#111" stroke="#fca311" stroke-width="4"/>'
-+'<circle cx="138" cy="112" r="14" fill="#111" stroke="#fca311" stroke-width="4"/>'
-+'<rect x="150" y="96" width="10" height="6" rx="2" fill="#fca311"/></svg>';
-
-var PRICE = "499 ₽";
+var ART_CAR = '<svg viewBox="0 0 200 150" role="img" aria-label="Автомобиль"><rect width="200" height="150" fill="#14213d"/><path d="M36 92l16-28h68l22 28h20v20H30V92z" fill="#e5e5e5"/><path d="M56 68h56l14 20H46z" fill="#1b263b"/><circle cx="62" cy="112" r="14" fill="#111" stroke="#fca311" stroke-width="4"/><circle cx="138" cy="112" r="14" fill="#111" stroke="#fca311" stroke-width="4"/><rect x="150" y="96" width="10" height="6" rx="2" fill="#fca311"/></svg>';
+var PRICE = "499 ₽";   // единая цена всех приложений
 var APPS = [
   {
     id: "inspector-stop",
@@ -273,82 +267,36 @@ var APPS = [
 while (APPS.length < 10) APPS.push({closed: true});
 // ============================================
 
+function artBox(a, extra){
+  if (a.img) {
+    return '<div class="art photo' + extra + '"><img src="' + esc(a.img) + '" alt="' + esc(a.title) + '" onerror="this.closest('.art').classList.remove('photo');this.remove()">' + a.art + '</div>';
+  }
+  return '<div class="art' + extra + '">' + a.art + '</div>';
+}
 var home = document.getElementById("home");
 var page = document.getElementById("page");
 var intro = document.getElementById("intro");
-var grid = document.getElementById("grid");
 var lightbox = document.getElementById("lightbox");
 var lightboxImg = document.getElementById("lightbox-img");
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
-function fallbackArt(imgEl){
-  var box = imgEl.closest(".art");
-  if (!box) return;
-  box.classList.remove("photo");
-  var tpl = box.querySelector("template");
-  if (tpl) box.innerHTML = tpl.innerHTML;
-  else imgEl.remove();
-}
-
-function artBox(a, extra){
-  if (a.closed) return '<div class="art' + extra + '">' + ART_SOON + '</div>';
-  if (a.img) {
-    return '<div class="art photo' + extra + '">' +
-      '<img src="' + esc(a.img) + '" alt="' + esc(a.title) + '" loading="lazy" width="400" height="400" onerror="fallbackArt(this)">' +
-      '<template>' + a.art + '</template>' +
-    '</div>';
-  }
-  return '<div class="art' + extra + '">' + a.art + '</div>';
-}
-
-function renderGrid(){
-  grid.innerHTML = APPS.map(function(a){
-    if (a.closed) {
-      return '<div class="card closed" aria-disabled="true">' + artBox(a, '') + '<h2>Скоро</h2><div class="s">Здесь появится новое приложение</div></div>';
-    }
-    return '<a class="card live" href="#' + esc(a.id) + '">' +
-      artBox(a, '') +
-      '<h2>' + esc(a.title) + '</h2>' +
-      '<div class="s">' + esc(a.short) + '</div>' +
-      '<div class="price">' + esc(a.price) + '</div>' +
-    '</a>';
-  }).join("");
-}
-
 function show(){
   var id = location.hash.slice(1);
   var a = APPS.filter(function(x){return x.id === id})[0];
-  if (!a || a.closed) {
-    intro.style.display = "";
-    page.style.display = "none";
-    home.style.display = "";
-    document.title = "WahWeb — приложения для Android и iPhone: купить без Google Play и App Store";
-    return;
-  }
-  intro.style.display = "none";
-  home.style.display = "none";
-  page.style.display = "block";
+  if (!a || a.closed) { intro.style.display = ""; page.style.display = "none"; home.style.display = ""; document.title = "WahWeb — приложения для Android и iPhone: купить без Google Play и App Store"; return; }
+  intro.style.display = "none"; home.style.display = "none"; page.style.display = "block";
   document.title = a.title + " — WahWeb";
-
   var shots = a.shots.length
-    ? a.shots.map(function(s){
-        return '<img src="' + esc(s) + '" alt="Скриншот приложения ' + esc(a.title) + '" loading="lazy" onclick="openLightbox(this.src, this.alt)" onerror="this.outerHTML='<div class=shot>Скриншот недоступен</div>'">';
-      }).join("")
+    ? a.shots.map(function(s){return '<img src="' + esc(s) + '" alt="Скриншот приложения ' + esc(a.title) + '" onclick="openLightbox(this.src, this.alt)">'}).join("")
     : [1,2,3].map(function(){return '<div class="shot">Здесь будет скриншот</div>'}).join("");
-
   var ready = a.payUrl && a.price;
   page.innerHTML =
     '<a class="back" href="#">← Все приложения</a>' +
-    '<div class="top">' +
-      artBox(a, ' hero') +
-      '<div class="top-info"><h2>' + esc(a.title) + '</h2><p>' + esc(a.short) + '</p></div>' +
-      '<div class="buy">' +
-        '<div class="amount">' + (a.price ? esc(a.price) : 'Цена скоро') + '</div>' +
-        '<a class="btn" ' + (ready ? 'href="' + esc(a.payUrl) + '" target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true"') + '>Купить</a>' +
-        '<div class="note">' + (ready ? 'После оплаты придёт чек и письмо со ссылкой для установки. Нажимая «Купить», вы принимаете <a href="oferta.html">оферту</a>.' : 'Оплата пока не подключена.') + '</div>' +
-      '</div>' +
-    '</div>' +
+    '<div class="top">' + artBox(a, ' hero') + '<div class="top-info"><h2>' + esc(a.title) + '</h2><p>' + esc(a.short) + '</p></div>' +
+    '<div class="buy"><div class="amount">' + (a.price ? esc(a.price) : 'Цена скоро') + '</div>' +
+    '<a class="btn" ' + (ready ? 'href="' + esc(a.payUrl) + '" target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true"') + '>Купить</a>' +
+    '<div class="note">' + (ready ? 'После оплаты придёт чек и письмо со ссылкой для установки. Нажимая «Купить», вы принимаете <a href="oferta.html">оферту</a>.' : 'Оплата пока не подключена.') + '</div></div></div>' +
     '<div class="shots" role="list">' + shots + '</div>' +
     '<section class="b"><h3>Для чего</h3><p>' + esc(a.about) + '</p></section>' +
     '<section class="b"><h3>Как это работает</h3><ol>' + a.steps.map(function(s){return '<li>' + esc(s) + '</li>'}).join("") + '</ol></section>';
@@ -361,15 +309,15 @@ function openLightbox(src, alt){
   lightbox.classList.add("open");
 }
 
-lightbox.addEventListener("click", function(){
-  lightbox.classList.remove("open");
-});
+if (lightbox) {
+  lightbox.addEventListener("click", function(){
+    lightbox.classList.remove("open");
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") lightbox.classList.remove("open");
+  });
+}
 
-document.addEventListener("keydown", function(e){
-  if (e.key === "Escape") lightbox.classList.remove("open");
-});
-
-renderGrid();
 window.addEventListener("hashchange", show);
 show();
 </script>
